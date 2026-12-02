@@ -45,6 +45,9 @@ langcodes.tag_parser.LanguageTagError: This script subtag, 'latn', is out of pla
 >>> parse_tag('zh-yue-Hant')
 [('language', 'zh'), ('extlang', 'yue'), ('script', 'Hant')]
 
+>>> parse_tag('zh-yue-419')
+[('language', 'zh'), ('extlang', 'yue'), ('territory', '419')]
+
 >>> parse_tag('zh-min-nan')
 [('grandfathered', 'zh-min-nan')]
 
@@ -333,7 +336,12 @@ def parse_extlang(subtags):
     """
     index = 0
     parsed = []
-    while index < len(subtags) and len(subtags[index]) == 3 and index < 3:
+    while (
+        index < len(subtags)
+        and len(subtags[index]) == 3
+        and subtags[index].isalpha()
+        and index < 3
+    ):
         parsed.append(('extlang', subtags[index]))
         index += 1
     return parsed + parse_subtags(subtags[index:], SCRIPT)
